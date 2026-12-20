@@ -108,17 +108,194 @@
     }
     .app-view { display: none; }
     .app-view.active { display: block; animation: fadeIn 0.18s ease-out; }
+
+    /* === v3: Cinematic Splash & Micro-interactions === */
+    @keyframes splashGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.06); }
+    }
+    @keyframes splashRise {
+      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes splashLine {
+      0% { width: 0; opacity: 0; }
+      100% { width: 120px; opacity: 1; }
+    }
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background: radial-gradient(circle at 50% 42%, #182644 0%, #0b1222 52%, #050811 100%);
+      color: #f4efe6;
+      transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s ease;
+    }
+    #splashScreen.splash-hide {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-glow {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(229,181,103,0.22) 0%, rgba(229,181,103,0) 70%);
+      animation: splashGlow 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .splash-crest {
+      width: 92px;
+      height: 92px;
+      border-radius: 26px;
+      border: 1.5px solid rgba(229,181,103,0.85);
+      box-shadow: 0 0 0 5px rgba(229,181,103,0.10), 0 18px 40px rgba(0,0,0,0.45);
+      background: linear-gradient(145deg, #172542 0%, #0b1222 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: splashRise 0.8s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .splash-title {
+      animation: splashRise 0.9s cubic-bezier(0.22,1,0.36,1) 0.12s both;
+    }
+    .splash-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e5b567, transparent);
+      animation: splashLine 1s cubic-bezier(0.22,1,0.36,1) 0.25s both;
+    }
+    .splash-quote {
+      animation: splashRise 1s cubic-bezier(0.22,1,0.36,1) 0.32s both;
+    }
+    .v3-scroll-x {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .v3-scroll-x::-webkit-scrollbar { display: none; }
+    .v3-snap { scroll-snap-align: start; flex: 0 0 auto; }
+    .app-view.active {
+      animation: splashRise 0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    /* === v5: Diagonal Flowing Gold Waves & Shimmer === */
+    @keyframes goldDriftA {
+      0% { transform: translate(-6%, 2%) rotate(-12deg) scale(1.06); opacity: 0.42; }
+      50% { transform: translate(4%, -3%) rotate(-10deg) scale(1.12); opacity: 0.72; }
+      100% { transform: translate(-6%, 2%) rotate(-12deg) scale(1.06); opacity: 0.42; }
+    }
+    @keyframes goldDriftB {
+      0% { transform: translate(5%, -2%) rotate(-14deg) scale(1.08); opacity: 0.28; }
+      50% { transform: translate(-5%, 3%) rotate(-11deg) scale(1.14); opacity: 0.56; }
+      100% { transform: translate(5%, -2%) rotate(-14deg) scale(1.08); opacity: 0.28; }
+    }
+    @keyframes goldSheenSweep {
+      0% { transform: translateX(-120%) rotate(-20deg); opacity: 0; }
+      25% { opacity: 0.38; }
+      65% { opacity: 0.22; }
+      100% { transform: translateX(140%) rotate(-20deg); opacity: 0; }
+    }
+    .splash-waves {
+      position: absolute;
+      inset: -12%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .splash-wave-svg {
+      position: absolute;
+      left: -15%;
+      width: 130%;
+      height: 55%;
+      top: 24%;
+      will-change: transform, opacity;
+    }
+    .splash-wave-a { animation: goldDriftA 6.5s ease-in-out infinite; }
+    .splash-wave-b { animation: goldDriftB 8s ease-in-out infinite; top: 30%; }
+    .splash-sheen {
+      position: absolute;
+      top: -30%;
+      left: 0;
+      width: 45%;
+      height: 160%;
+      background: linear-gradient(90deg, transparent 0%, rgba(245,205,122,0.16) 45%, rgba(255,236,179,0.28) 50%, rgba(245,205,122,0.12) 55%, transparent 100%);
+      animation: goldSheenSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
   </style>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+  <link rel="shortcut icon" type="image/png" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="MS Kütüphane">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#0b1222">
 </head>
 <body class="min-h-screen">
+  <!-- v3: Cinematic Splash Intro -->
+  <div id="splashScreen" role="dialog" aria-label="Açılış ekranı">
+    <div class="splash-glow"></div>
+    <div class="splash-waves" aria-hidden="true">
+      <svg class="splash-wave-svg splash-wave-a" viewBox="0 0 1200 400" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWaveGradA" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#b08644" stop-opacity="0"/>
+            <stop offset="30%" stop-color="#e5b567" stop-opacity="0.55"/>
+            <stop offset="52%" stop-color="#fde6a8" stop-opacity="0.9"/>
+            <stop offset="75%" stop-color="#d49b4b" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#8c6223" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M-50,240 C180,140 360,310 620,190 C880,70 1060,260 1260,150" fill="none" stroke="url(#goldWaveGradA)" stroke-width="2.6"/>
+        <path d="M-50,262 C200,162 390,328 650,208 C910,88 1080,278 1260,172" fill="none" stroke="url(#goldWaveGradA)" stroke-width="1.2" opacity="0.65"/>
+        <path d="M-50,220 C160,118 330,285 600,168 C860,52 1040,235 1260,130" fill="none" stroke="url(#goldWaveGradA)" stroke-width="0.9" opacity="0.45"/>
+      </svg>
+      <svg class="splash-wave-svg splash-wave-b" viewBox="0 0 1200 400" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWaveGradB" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#b08644" stop-opacity="0"/>
+            <stop offset="40%" stop-color="#e5b567" stop-opacity="0.4"/>
+            <stop offset="62%" stop-color="#fff0c4" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#b08644" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M-50,180 C240,290 480,90 760,220 C980,320 1120,160 1260,210" fill="none" stroke="url(#goldWaveGradB)" stroke-width="1.8"/>
+        <path d="M-50,202 C250,312 495,112 775,242 C995,342 1135,182 1260,232" fill="none" stroke="url(#goldWaveGradB)" stroke-width="0.8" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="splash-sheen" aria-hidden="true"></div>
+    <div class="splash-crest relative z-10">
+      <span class="font-serif-ed text-4xl font-bold tracking-tight" style="color:#e5b567">MS</span>
+    </div>
+    <div class="splash-title relative z-10 mt-6 text-center">
+      <div class="text-[11px] font-semibold uppercase tracking-[0.28em]" style="color:rgba(229,181,103,0.9)">Resmi Okur Uygulaması</div>
+      <div class="font-serif-ed mt-1.5 text-2xl font-bold tracking-wide" style="color:#f7f2e8">Murat Sönmez</div>
+      <div class="mt-0.5 text-xs tracking-[0.22em]" style="color:rgba(247,242,232,0.68)">KÜTÜPHANE</div>
+    </div>
+    <div class="splash-rule relative z-10 my-5"></div>
+    <p id="splashQuote" class="splash-quote relative z-10 max-w-xs text-center font-serif-ed text-sm italic leading-relaxed" style="color:rgba(244,239,230,0.88)"></p>
+    <button type="button" id="skipSplashBtn" class="relative z-10 mt-8 rounded-full border px-4 py-1.5 text-[11px] font-semibold tracking-wide transition hover:opacity-100" style="border-color:rgba(229,181,103,0.38);color:rgba(229,181,103,0.9);background:rgba(15,23,42,0.45)">
+      Kütüphaneye Gir →
+    </button>
+    <button type="button" id="splashSoundBtn" class="relative z-10 mt-3 flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium transition hover:opacity-100" style="color:rgba(229,181,103,0.78);background:transparent">
+      <span id="splashSoundIcon">♪</span> <span id="splashSoundLabel">Açılış sesini dinle</span>
+    </button>
+  </div>
+
 
   <!-- Sticky Top App Header -->
   <header class="top-bar sticky top-0 z-30 w-full">
@@ -231,6 +408,34 @@
         </div>
         <blockquote id="quoteText" class="font-serif-ed mt-3 text-base italic leading-relaxed sm:text-lg"></blockquote>
         <div id="quoteSource" class="mt-2 text-xs font-semibold muted"></div>
+      </div>
+
+      <!-- v3: Kısa Alıntılar & Yazılar -->
+      <div class="card rounded-3xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif-ed text-lg font-bold">Alıntılar &amp; Kısa Yazılar</h2>
+            <p class="text-xs muted">Paylaşılmaya hazır seçkiler ve mikro denemeler</p>
+          </div>
+          <div class="flex gap-1.5" id="microFilterRow">
+            <button type="button" data-micro="all" class="micro-pill rounded-full px-2.5 py-1 text-[11px] font-semibold border transition" style="background:var(--accent);color:#fff;border-color:var(--accent)">Tümü</button>
+            <button type="button" data-micro="alinti" class="micro-pill card-soft rounded-full px-2.5 py-1 text-[11px] font-semibold border transition">Alıntı</button>
+            <button type="button" data-micro="yazi" class="micro-pill card-soft rounded-full px-2.5 py-1 text-[11px] font-semibold border transition">Yazı</button>
+          </div>
+        </div>
+        <div id="microList" class="mt-3 space-y-2.5"></div>
+      </div>
+
+      <!-- v3: Video Vitrini / Fragmanlar -->
+      <div class="card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif-ed text-lg font-bold">Fragmanlar &amp; Videolar</h2>
+            <p class="text-xs muted">20 kitap tanıtım klibi · yana kaydırarak keşfet</p>
+          </div>
+          <a href="https://yazarmuratsonmez.github.io/" target="_blank" rel="noopener" class="text-xs font-semibold hover:underline" style="color:var(--accent)">Tümünü Gör →</a>
+        </div>
+        <div id="videoStrip" class="v3-scroll-x mt-3"></div>
       </div>
     </section>
 
@@ -431,6 +636,20 @@
               <li><strong>Ana Ekrana Ekle</strong> seçeneğini seç.</li>
               <li>Sağ üstteki <strong>Ekle</strong> butonuna bas.</li>
             </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- v3: Share App & Replay Intro -->
+      <div class="card rounded-3xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-ed text-base font-bold">Uygulamayı Paylaş</h2>
+            <p class="mt-0.5 text-xs muted">Arkadaşlarına ve okurlarına tek linkle gönder.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="replaySplashBtn" class="card-soft rounded-xl px-3 py-1.5 text-xs font-semibold hover:opacity-85">Açılışı İzle</button>
+            <button type="button" id="shareAppBtn" class="rounded-xl px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90" style="background:var(--accent)">Paylaş ↗</button>
           </div>
         </div>
       </div>
@@ -1693,6 +1912,292 @@
     refreshAll();
     navigate("home");
   </script>
+
+  <script>
+    (function () {
+      const APP_URL = "https://yazarmuratsonmez.github.io/kutuphane/";
+      const SPLASH_QUOTES = [
+        "“Hakikat dışarıda değil, insanın taşıdığı izlerdedir.”",
+        "“Şimdi perdeler aralanıyor; hakikat, onu aramaktan korkmayanları bekliyor.”",
+        "“Bazen bir ömür on dakikalık bir duruşun içinde yeniden başlar.”",
+        "“İnsanın en uzun yolculuğu kendi kalbinin eşiğinde başlar.”"
+      ];
+
+      const MICRO_ITEMS = [
+        {
+          type: "alinti",
+          title: "Dokuz Eşik",
+          source: "Hakikatin Dokuz İzi",
+          text: "“Çocukluktan başlayıp hayatın yükleriyle şekillenen insanın; suskunluklarıyla ve içinde sakladığı hakikatle yüzleşme hikâyesi.”"
+        },
+        {
+          type: "alinti",
+          title: "Perdeler Aralanırken",
+          source: "Ben Uyandım",
+          text: "“Biz bu dünyaya sadece hayatta kalmaya değil, üzerimize inşa edilen o devasa yalanı fark etmeye geldik.”"
+        },
+        {
+          type: "yazi",
+          title: "Gürültünün İçindeki Sessizlik",
+          source: "Kısa Yazı · Murat Sönmez",
+          text: "Kalabalığın ortasında susabilen insan, kendine en yakın insandır. Her büyük uyanış dışarıdan gelen bir sesle değil; insanın kendi içindeki gereksiz gürültüyü kısmasıyla başlar."
+        },
+        {
+          type: "alinti",
+          title: "Tek Cümlelik Bütün",
+          source: "Hakikatin Tek İzi",
+          text: "“Kâinatın sonsuz boşluğu ile senin kalbindeki o sessiz boşluk aynı lisanı konuşur: Sen, aradığın o devasa bütünün tek bir cümlesisin.”"
+        },
+        {
+          type: "yazi",
+          title: "Kulağa Yazılmış Hikâyeler",
+          source: "Kısa Yazı · Radyo Tiyatrosu Notu",
+          text: "İki bini aşkın sesli kitap ve klasik radyo tiyatrosu dinlemenin öğrettiği tek bir şey vardır: İyi yazılmış bir cümle gözle okunduğunda değil, insanın zihninde yankılandığında gerçek olur."
+        },
+        {
+          type: "yazi",
+          title: "On Dakikalık Duruş",
+          source: "Kısa Yazı · Murat Sönmez",
+          text: "Hayat çoğu zaman büyük kırılmalarla değil, herkesin uyuduğu bir gecede tavana bakan yorgun bir çift gözün sessiz kararıyla yön değiştirir."
+        }
+      ];
+
+      const VIDEO_CARDS = [
+        { title: "Hakikatin Dokuz İzi", meta: "Dikey Tanıtım · Lora Yayıncılık", imgKey: "hdi", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Ben Uyandım", meta: "Tanıtım Klibi · Amore Yayın Grubu", imgKey: "ben_uyandim", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Hakikatin Yedi İzi", meta: "Hakikat Dörtlemesi II", imgKey: "hyi", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Hakikatin Üç İzi", meta: "Hakikat Dörtlemesi III", imgKey: "hui", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Hakikatin Tek İzi", meta: "Hakikat Dörtlemesi IV · Final", imgKey: "hti", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Yedinci Parsel", meta: "60 dk Kilitli Kadro · Tanıtım", imgKey: "yedinci", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Umut ve Sevgi Bellek Evi", meta: "60 dk Özel Kurgu · Tanıtım", imgKey: "bellek", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Adresi Silinmiş Hayatlar", meta: "10 Bölüm · Tanıtım Klibi", imgKey: "adresi", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Benim Yolculuğum", meta: "12 Bölüm · Tanıtım Klibi", imgKey: "benim", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Gözlerimi Sende Kapattım", meta: "Tam Sesli Kitap · Tanıtım", imgKey: "gozlerimi", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Kütüphanedeki Mimar", meta: "Kilitli Kadro · Tanıtım", imgKey: "mimar", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Kofi", meta: "Kilitli Kadro · Tanıtım", imgKey: "kofi", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Hurdacı", meta: "Kilitli Kadro · Tanıtım", imgKey: "hurdaci", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Kırk Gün Sessizlik", meta: "Tam Sesli Kitap · Tanıtım", imgKey: "kirk", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Gece Üçü Yedi Geçe", meta: "Arkası Yarın · Tanıtım", imgKey: "gece", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Kuyu", meta: "65 dk Radyo Tiyatrosu · Tanıtım", imgKey: "kuyu", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Hayalin Frekansı", meta: "Kilitli Kadro · Tanıtım", imgKey: "hf", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Hakikatin Komedisi", meta: "Tam Sesli Kitap · Tanıtım", imgKey: "hk", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Gerçeğin Peşinde Üç Arkadaş", meta: "Tam Sesli Kitap · Tanıtım", imgKey: "gp", url: "https://yazarmuratsonmez.github.io/" },
+        { title: "Kılavuz Taşın Düşündürdükleri", meta: "Tam Sesli Kitap · Tanıtım", imgKey: "kilavuz", url: "https://yazarmuratsonmez.github.io/" }
+      ];
+
+      // --- Splash Controller ---
+      const splash = document.getElementById("splashScreen");
+      const splashQuote = document.getElementById("splashQuote");
+      const skipSplashBtn = document.getElementById("skipSplashBtn");
+      let splashTimer = null;
+
+      function hideSplash() {
+        if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
+        if (splash) splash.classList.add("splash-hide");
+      }
+
+      function showSplash(autoMs) {
+        if (!splash) return;
+        if (splashQuote) {
+          splashQuote.textContent = SPLASH_QUOTES[Math.floor(Math.random() * SPLASH_QUOTES.length)];
+        }
+        splash.classList.remove("splash-hide");
+        if (splashTimer) clearTimeout(splashTimer);
+        splashTimer = setTimeout(hideSplash, autoMs || 4500);
+      }
+
+
+      // --- v5: Gentle Cinematic Gold Chime (Web Audio API, zero external file) ---
+      let audioCtx = null;
+      function playSplashChime() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          const now = audioCtx.currentTime;
+          const master = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(1450, now);
+          master.gain.setValueAtTime(0.0001, now);
+          master.gain.exponentialRampToValueAtTime(0.11, now + 0.14);
+          master.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+          filter.connect(master);
+          master.connect(audioCtx.destination);
+
+          // Warm cinematic fifth/major9 shimmer chord (D4 - A4 - F#5 - E5)
+          const notes = [
+            { freq: 293.66, delay: 0.00, dur: 2.1, gain: 0.55 },
+            { freq: 440.00, delay: 0.10, dur: 1.9, gain: 0.35 },
+            { freq: 587.33, delay: 0.22, dur: 1.7, gain: 0.24 },
+            { freq: 739.99, delay: 0.36, dur: 1.5, gain: 0.14 }
+          ];
+          notes.forEach(n => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(n.freq, now + n.delay);
+            g.gain.setValueAtTime(0.0001, now + n.delay);
+            g.gain.exponentialRampToValueAtTime(n.gain, now + n.delay + 0.16);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + n.delay + n.dur);
+            osc.connect(g);
+            g.connect(filter);
+            osc.start(now + n.delay);
+            osc.stop(now + n.delay + n.dur + 0.05);
+          });
+        } catch (e) {}
+      }
+
+      const splashSoundBtn = document.getElementById("splashSoundBtn");
+      if (splashSoundBtn) {
+        splashSoundBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          playSplashChime();
+          const lbl = document.getElementById("splashSoundLabel");
+          if (lbl) lbl.textContent = "Ses çalındı";
+        });
+      }
+
+      if (splash) {
+        showSplash(4500);
+        playSplashChime();
+        splash.addEventListener("click", hideSplash);
+      }
+      if (skipSplashBtn) {
+        skipSplashBtn.addEventListener("click", function (e) { e.stopPropagation(); playSplashChime(); hideSplash(); });
+      }
+      const replayBtn = document.getElementById("replaySplashBtn");
+      if (replayBtn) {
+        replayBtn.addEventListener("click", function () { showSplash(4800); playSplashChime(); });
+      }
+
+      // --- Toast helper (uses existing toast if present, else fallback) ---
+      function notify(msg) {
+        const existing = document.getElementById("toast");
+        if (existing) {
+          existing.textContent = msg;
+          existing.classList.add("show");
+          setTimeout(() => existing.classList.remove("show"), 1800);
+          return;
+        }
+        const el = document.createElement("div");
+        el.textContent = msg;
+        el.style.cssText = "position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;z-index:9998;box-shadow:0 8px 24px rgba(0,0,0,.28)";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1800);
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => notify(okMsg)).catch(() => notify("Kopyalanamadı"));
+        } else {
+          notify(okMsg);
+        }
+      }
+
+      function shareContent(title, text, url) {
+        if (navigator.share) {
+          navigator.share({ title, text, url }).catch(() => {});
+        } else {
+          copyText(url ? (text + "\n" + url) : text, "Panoya kopyalandı");
+        }
+      }
+
+      // --- Share App Button ---
+      const shareAppBtn = document.getElementById("shareAppBtn");
+      if (shareAppBtn) {
+        shareAppBtn.addEventListener("click", function () {
+          shareContent(
+            "Murat Sönmez Kütüphanesi",
+            "Murat Sönmez'in 20 eseri, Hakikat Dörtlemesi ve Dinleme Odası tek uygulamada:",
+            APP_URL
+          );
+        });
+      }
+
+      // --- Render Micro Quotes & Essays ---
+      const microList = document.getElementById("microList");
+      const microPills = document.querySelectorAll(".micro-pill");
+      let activeMicro = "all";
+
+      function renderMicro() {
+        if (!microList) return;
+        const rows = activeMicro === "all" ? MICRO_ITEMS : MICRO_ITEMS.filter(i => i.type === activeMicro);
+        microList.innerHTML = rows.map((item, idx) => `
+          <article class="card-soft rounded-2xl p-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider" style="background:rgba(194,106,36,0.14);color:var(--accent)">${item.type === 'alinti' ? 'Alıntı' : 'Kısa Yazı'}</span>
+                <span class="text-xs font-bold">${item.title}</span>
+              </div>
+            </div>
+            <p class="font-serif-ed mt-2 text-sm leading-relaxed ${item.type === 'alinti' ? 'italic' : ''}">${item.text}</p>
+            <div class="mt-2.5 flex items-center justify-between gap-2">
+              <span class="text-[11px] muted">${item.source}</span>
+              <div class="flex gap-1.5">
+                <button type="button" data-copy-idx="${idx}" class="card rounded-lg px-2.5 py-1 text-[11px] font-semibold hover:opacity-80">Kopyala</button>
+                <button type="button" data-share-idx="${idx}" class="rounded-lg px-2.5 py-1 text-[11px] font-semibold text-white hover:opacity-90" style="background:var(--accent)">Paylaş</button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        microList.querySelectorAll("[data-copy-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const it = rows[Number(btn.getAttribute("data-copy-idx"))];
+            copyText(`${it.text}\n— ${it.source} (${APP_URL})`, "Metin kopyalandı");
+          });
+        });
+        microList.querySelectorAll("[data-share-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const it = rows[Number(btn.getAttribute("data-share-idx"))];
+            shareContent(it.title, `${it.text}\n— ${it.source}`, APP_URL);
+          });
+        });
+      }
+
+      microPills.forEach(pill => {
+        pill.addEventListener("click", () => {
+          activeMicro = pill.getAttribute("data-micro") || "all";
+          microPills.forEach(p => {
+            const on = p === pill;
+            p.style.background = on ? "var(--accent)" : "";
+            p.style.color = on ? "#fff" : "";
+            p.style.borderColor = on ? "var(--accent)" : "";
+            p.classList.toggle("card-soft", !on);
+          });
+          renderMicro();
+        });
+      });
+      renderMicro();
+
+      // --- Render Video Strip ---
+      const videoStrip = document.getElementById("videoStrip");
+      if (videoStrip && typeof IMAGES !== "undefined") {
+        videoStrip.innerHTML = VIDEO_CARDS.map(v => `
+          <a href="${v.url}" target="_blank" rel="noopener" class="v3-snap group relative block w-40 overflow-hidden rounded-2xl border border-black/10 dark:border-white/10" style="background:#0f172a">
+            <img src="${IMAGES[v.imgKey] || ''}" alt="${v.title}" class="h-52 w-full object-cover opacity-85 transition duration-300 group-hover:scale-105 group-hover:opacity-100">
+            <div class="absolute inset-0 flex flex-col justify-between p-2.5" style="background:linear-gradient(180deg,rgba(8,13,26,0.12) 0%,rgba(8,13,26,0.88) 100%)">
+              <div class="flex justify-end">
+                <span class="rounded-full px-2 py-0.5 text-[10px] font-bold" style="background:rgba(229,181,103,0.92);color:#0f172a">Video</span>
+              </div>
+              <div class="flex flex-col items-center justify-center flex-1">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full shadow-lg" style="background:rgba(15,23,42,0.72);border:1.5px solid rgba(229,181,103,0.9);color:#e5b567">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+              </div>
+              <div>
+                <div class="font-serif-ed text-xs font-bold leading-snug text-white">${v.title}</div>
+                <div class="mt-0.5 text-[10px]" style="color:rgba(244,239,230,0.78)">${v.meta}</div>
+              </div>
+            </div>
+          </a>
+        `).join("");
+      }
+    })();
+  </script>
+
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', function () {
