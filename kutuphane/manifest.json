@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "Murat Sönmez Kütüphanesi",
+  "short_name": "MS Kütüphane",
+  "description": "Murat Sönmez'in 20 eseri, Hakikat Dörtlemesi ve Dinleme Odası (Radyo Tiyatrosu / Sesli Kitap) mobil kütüphane uygulaması.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "tr",
+  "dir": "ltr",
+  "categories": [
+    "books",
+    "education",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
