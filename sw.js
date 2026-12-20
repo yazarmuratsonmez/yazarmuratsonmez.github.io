@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ms-kutuphane-v5';
+const CACHE_NAME = 'ms-kutuphane-v6';
 const ASSETS = [
   './',
   './index.html',
